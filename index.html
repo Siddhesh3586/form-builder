@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FormCraft — Form & Survey Builder | Form banao, jawab pao</title>
+<meta name="description" content="FormCraft is a premium in-browser form and survey builder: drag-free field editor, 10 field types, templates, shareable links, live preview, responses with CSV export. No login, data stays in your browser.">
+<meta property="og:title" content="FormCraft — Form & Survey Builder">
+<meta property="og:description" content="Form banao, jawab pao — build beautiful forms, share a link, collect responses. 100% in-browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='6' width='48' height='52' rx='10' fill='%231C1917'/%3E%3Crect x='18' y='18' width='28' height='6' rx='3' fill='%23E85D2F'/%3E%3Crect x='18' y='30' width='20' height='5' rx='2.5' fill='%23FAF6EE'/%3E%3Crect x='18' y='41' width='24' height='5' rx='2.5' fill='%23D9A441'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="52" rx="10" fill="#1C1917"/><rect x="18" y="18" width="28" height="6" rx="3" fill="#E85D2F"/><rect x="18" y="30" width="20" height="5" rx="2.5" fill="#FAF6EE"/><rect x="18" y="41" width="24" height="5" rx="2.5" fill="#D9A441"/></svg></span>
+    <div><strong>FormCraft</strong><small>Form &amp; Survey Builder</small></div>
+  </div>
+  <button class="btn ghost" id="shareBtn" type="button">🔗 Share link</button>
+</header>
+
+<main>
+  <section class="hero reveal">
+    <p class="eyebrow">No login · 100% in-browser · Free forever</p>
+    <h1>Form banao,<br><em>jawab pao.</em></h1>
+    <p class="sub">Design a beautiful form in minutes, share one link, and collect answers — RSVPs, feedback, applications, surveys. Your form and responses live only in this browser.</p>
+    <div class="stats" role="list" aria-label="Form statistics">
+      <div class="stat"><b data-count id="statFields">0</b><span>fields</span></div>
+      <div class="stat"><b data-count id="statResponses">0</b><span>responses</span></div>
+      <div class="stat"><b data-count id="statRequired">0</b><span>required</span></div>
+      <div class="stat"><b><span data-count id="statRating">0</span><small>/5</small></b><span>avg rating</span></div>
+    </div>
+  </section>
+
+  <div class="shared-banner" id="sharedBanner" hidden>
+    <span>📩 You opened a <strong>shared form</strong> — fill it below. Answers are saved in this browser only (no server).</span>
+    <button class="btn small" id="makeOwnBtn" type="button">Make my own form</button>
+  </div>
+
+  <nav class="tabs reveal" aria-label="FormCraft sections" id="tabs">
+    <button type="button" class="tab" data-tab="build" aria-pressed="true">✏️ Build</button>
+    <button type="button" class="tab" data-tab="preview" aria-pressed="false">👀 Preview &amp; Fill</button>
+    <button type="button" class="tab" data-tab="responses" aria-pressed="false">📥 Responses <span class="pill" id="respPill">0</span></button>
+  </nav>
+
+  <!-- BUILD -->
+  <section id="panel-build" class="panel">
+    <div class="card reveal">
+      <h2>1 · Form details</h2>
+      <label class="fld"><span>Form title</span><input id="formTitle" type="text" maxlength="90" placeholder="e.g. Diwali Party RSVP"></label>
+      <label class="fld"><span>Description</span><textarea id="formDesc" rows="2" maxlength="280" placeholder="Ek line mein batao ye form kis liye hai…"></textarea></label>
+      <div class="row between">
+        <span class="lbl">Accent colour</span>
+        <div class="swatches" id="swatches" role="group" aria-label="Accent colour"></div>
+      </div>
+      <div class="row wrap" id="templates" aria-label="Templates"></div>
+      <p class="hint">Template lagane se current fields replace ho jayenge. Responses safe rahenge.</p>
+    </div>
+
+    <div class="card reveal">
+      <h2>2 · Add fields</h2>
+      <div class="palette" id="palette"></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="row between"><h2>3 · Your fields</h2><span class="hint" id="fieldCountHint"></span></div>
+      <div id="fieldList"></div>
+      <div class="empty" id="fieldEmpty" hidden>
+        <div class="empty-icon" aria-hidden="true">🧾</div>
+        <p><strong>Abhi koi field nahi hai.</strong></p>
+        <p>Upar se ek field add karo, ya ek ready template chuno — form do minute mein tayyaar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section id="panel-preview" class="panel" hidden>
+    <div class="progress-wrap reveal">
+      <div class="row between"><span class="lbl">Form progress</span><span class="hint" id="progressText">0%</span></div>
+      <div class="track" role="progressbar" aria-label="Form completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="fill" id="progressFill"></div></div>
+    </div>
+    <form class="card form-card reveal" id="fillForm" novalidate>
+      <h2 id="previewTitle"></h2>
+      <p class="desc" id="previewDesc"></p>
+      <div id="previewFields"></div>
+      <p class="error" id="formError" role="alert" hidden></p>
+      <button class="btn primary big" type="submit">Submit jawab ✓</button>
+      <p class="hint center">Submit karte hi jawab Responses tab mein save ho jayega — isi browser mein, koi server nahi.</p>
+    </form>
+    <div class="card success reveal" id="successCard" hidden>
+      <div class="success-icon" aria-hidden="true">🎉</div>
+      <h2>Jawab mil gaya!</h2>
+      <p id="successText"></p>
+      <div class="row wrap center">
+        <button class="btn primary" id="againBtn" type="button">Ek aur jawab bharo</button>
+        <button class="btn ghost" id="viewRespBtn" type="button">Responses dekho</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESPONSES -->
+  <section id="panel-responses" class="panel" hidden>
+    <div class="card reveal">
+      <div class="row between wrap">
+        <h2>Collected responses</h2>
+        <div class="row wrap">
+          <button class="btn small" id="csvBtn" type="button">⬇ CSV</button>
+          <button class="btn small" id="jsonBtn" type="button">⬇ JSON</button>
+          <button class="btn small danger" id="clearRespBtn" type="button">Sab saaf karo</button>
+        </div>
+      </div>
+      <label class="fld"><span class="sr">Search responses</span><input id="respSearch" type="search" placeholder="🔍 Jawab search karo — naam, sheher, kuch bhi…"></label>
+      <div id="ratingSummary"></div>
+      <div id="respList"></div>
+      <div class="empty" id="respEmpty" hidden>
+        <div class="empty-icon" aria-hidden="true">📭</div>
+        <p><strong>Abhi koi jawab nahi aaya.</strong></p>
+        <p>Preview tab mein form bhar ke test karo, ya share link bhej do.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot reveal">
+    <p>Built by <a href="https://siddhesh3586.github.io/" target="_blank" rel="noopener">Siddhesh Mahadik</a> · FormCraft stores everything in your browser (localStorage) — clearing site data removes it. Sample responses are labelled.</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
