@@ -1,0 +1,298 @@
+/* UNIQUE IDENTITY: Clipboard Form Studio — a printed form clipped to a board.
+   Brown clipboard board edge with a metal clip bar, white form paper with a
+   red margin line, blue ballpoint ink on dotted field lines, square
+   checkboxes, manila file-folder tabs, ink-stamp buttons, square corners.
+   Override layer only: no features, IDs, keys or content changed. */
+
+:root{
+  --paper:#fdfcf7;--card:#fdfcf7;--ink:#23211d;--muted:#6e6759;--line:#d8d2c0;
+  --ballpoint:#1746a6;--ballpoint-soft:#e8eefb;--margin-red:rgba(196,48,42,.55);
+  --board:#6e4a2a;--board-dark:#4c3018;--desk:#37312b;--manila:#e3cf9f;
+  --radius:2px;--shadow:4px 4px 0 rgba(30,20,10,.28);
+}
+body{
+  font-family:"Helvetica Neue",Arial,system-ui,sans-serif;
+  background-color:var(--desk);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px);
+  color:var(--ink);padding:0 14px 48px;
+}
+body::before{display:none} /* kill the generic drifting glow */
+.grain{opacity:.1}
+input,select,textarea,button{font-family:inherit}
+
+/* ---- header: desk label above the board ---- */
+.top{color:#f3ead8;padding:20px 4px 4px}
+.brand strong{font-family:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fbf6ea}
+.brand small{color:var(--manila);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.logo svg{border-radius:2px;filter:none}
+.brand:hover .logo svg{transform:rotate(-3deg)}
+.top .btn.ghost{color:#fbf6ea;border-color:#fbf6ea;background:transparent}
+
+/* ---- the clipboard: brown board edge + metal clip bar ---- */
+main{
+  position:relative;margin-top:26px;padding:40px 18px 16px;
+  background:linear-gradient(165deg,#7d5732,var(--board) 45%,var(--board-dark));
+  border:2px solid #38240f;border-radius:6px;
+  box-shadow:0 22px 44px -18px rgba(0,0,0,.65),inset 0 0 0 3px rgba(255,235,200,.08);
+}
+main::before{ /* metal clip bar */
+  content:"";position:absolute;top:-17px;left:50%;transform:translateX(-50%);
+  width:196px;max-width:56vw;height:36px;z-index:6;pointer-events:none;
+  background:linear-gradient(180deg,#e8eaec,#b9bec4 45%,#8d939b 55%,#c9ced4);
+  border:1.5px solid #5d646c;border-radius:5px;
+  box-shadow:0 4px 8px rgba(0,0,0,.4),inset 0 1px 0 #fff;
+}
+main::after{ /* clip hinge + hanging hole */
+  content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+  width:64px;height:13px;z-index:7;pointer-events:none;border-radius:7px;
+  background:radial-gradient(circle at 50% 50%,#4a5058 0 4px,transparent 4.5px),
+             linear-gradient(180deg,#f2f4f6,#a7adb5);
+  border:1.5px solid #5d646c;box-shadow:inset 0 1px 0 #fff;
+}
+
+/* ---- hero: printed form header on the top sheet ---- */
+.hero{
+  position:relative;background-color:var(--paper);border:1px solid var(--line);border-radius:2px;
+  background-image:
+    linear-gradient(90deg,transparent 0 36px,var(--margin-red) 36px 37.5px,transparent 37.5px),
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(23,70,166,.10) 27px 28px);
+  padding:26px 24px 22px 56px;box-shadow:var(--shadow);
+}
+.hero::before{ /* rubber stamp in the corner */
+  content:"✎ FILL IN BLUE INK";position:absolute;top:16px;right:16px;pointer-events:none;
+  color:var(--ballpoint);border:2px solid var(--ballpoint);border-radius:2px;padding:3px 8px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;font-weight:700;
+  letter-spacing:.18em;transform:rotate(5deg);opacity:.75;
+}
+.eyebrow{
+  font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink);
+  letter-spacing:.16em;font-size:11.5px;padding-right:150px;
+  border-bottom:3px double var(--ink);padding-bottom:8px;
+}
+h1{font-family:inherit;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--ballpoint);text-transform:none}
+.sub{color:#4c463c}
+
+/* stats: printed form boxes */
+.stats{gap:8px}
+.stat{
+  background:transparent;border:1.5px dashed #8f8875;border-radius:2px;box-shadow:none;padding:12px 6px;
+}
+.stat:hover{transform:none}
+.stat b{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ballpoint)}
+.stat span{color:var(--muted)}
+
+.shared-banner{
+  background:var(--manila);border:1.5px dashed #8a6d3b;border-radius:2px;color:#3d2f16;
+}
+
+/* ---- tabs: manila file-folder tabs on the board ---- */
+.tabs{
+  background:linear-gradient(180deg,#75522f,#654325);border:0;border-radius:0;
+  padding:10px 2px 0;gap:6px;
+  margin:24px 0 0;border-bottom:2px solid #2e1d0c;backdrop-filter:none;top:8px;
+}
+.tab{
+  background:linear-gradient(180deg,#ecd9a8,var(--manila));color:#5a4520;
+  border:1.5px solid #8a6d3b;border-bottom:0;border-radius:9px 9px 0 0;
+  clip-path:polygon(0 0,calc(100% - 15px) 0,100% 100%,0 100%);
+  padding:12px 8px 10px;text-transform:uppercase;letter-spacing:.05em;font-size:13px;
+  transition:background .2s,color .2s;
+}
+.tab[aria-pressed="true"]{
+  background:var(--paper);color:var(--ballpoint);box-shadow:none;
+  box-shadow:inset 0 3px 0 var(--ballpoint);
+}
+.pill{background:#c4302a;border-radius:2px;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* ---- cards: white form sheets, red margin line, dotted rules ---- */
+.card{
+  position:relative;background-color:var(--paper);border:1px solid var(--line);border-radius:2px;
+  background-image:
+    linear-gradient(90deg,transparent 0 36px,var(--margin-red) 36px 37.5px,transparent 37.5px),
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(23,70,166,.07) 27px 28px);
+  padding:24px 22px 22px 56px;box-shadow:var(--shadow);margin-bottom:18px;
+}
+.card h2{
+  font-family:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:19px;
+  border-bottom:2px solid var(--ink);padding-bottom:8px;
+}
+.panel{padding-top:18px}
+
+/* preview sheet gets its own small clip; user accent stays as top edge */
+.form-card{border-top:6px solid var(--accent)}
+.form-card::after{
+  content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  width:110px;height:22px;pointer-events:none;border-radius:4px;
+  background:linear-gradient(180deg,#e8eaec,#9aa1a9 55%,#c9ced4);
+  border:1.5px solid #5d646c;box-shadow:0 3px 6px rgba(0,0,0,.3),inset 0 1px 0 #fff;
+}
+.form-card h2{border-bottom:3px double var(--ink);text-transform:none;font-size:26px}
+.desc{color:#4c463c}
+
+/* ---- fields: dotted ballpoint lines ---- */
+.fld>span{font-size:12.5px;text-transform:uppercase;letter-spacing:.09em;color:#3d382f}
+.fld>span .req{color:#c4302a}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=search],select{
+  background:transparent;color:var(--ballpoint);font-weight:600;
+  border:0;border-bottom:2px dotted var(--ballpoint);border-radius:0;padding:10px 4px;
+}
+textarea{
+  color:var(--ballpoint);font-weight:600;border:1.5px dotted var(--ballpoint);border-radius:2px;
+  background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(23,70,166,.14) 27px 28px);
+  line-height:28px;padding:4px 10px;
+}
+input::placeholder,textarea::placeholder{color:#a39a86;font-style:italic;font-weight:400}
+input:focus,select:focus{border-bottom:2px solid var(--ballpoint);background:var(--ballpoint-soft);box-shadow:none;outline:none}
+textarea:focus{border-style:solid;background-color:var(--ballpoint-soft);box-shadow:none;outline:none}
+.tab:focus-visible,.btn:focus-visible,.pal:focus-visible,.chip:focus-visible{outline:3px solid var(--ballpoint);outline-offset:2px}
+.hint{font-style:italic}
+.lbl{text-transform:uppercase;letter-spacing:.09em;font-size:12.5px}
+
+/* ---- buttons: ink stamps ---- */
+.btn{
+  border:2px solid var(--ballpoint);border-radius:2px;background:var(--paper);color:var(--ballpoint);
+  text-transform:uppercase;letter-spacing:.08em;font-size:13.5px;
+  box-shadow:3px 3px 0 rgba(23,70,166,.35);
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+.btn:hover{transform:translate(-1px,-1px) rotate(-.4deg);box-shadow:4px 4px 0 rgba(23,70,166,.35)}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 rgba(23,70,166,.35)}
+.btn.primary{
+  background:var(--paper);border-color:var(--ballpoint);color:var(--ballpoint);
+  outline:1.5px solid rgba(23,70,166,.55);outline-offset:-6px;
+}
+.btn.primary::after{display:none} /* no sheen sweep on a stamp */
+.btn.primary:hover{background:var(--ballpoint-soft)}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:#c4302a;color:#c4302a;box-shadow:3px 3px 0 rgba(196,48,42,.3)}
+.btn.big{font-size:15px;padding:16px}
+
+/* templates: manila tags; swatches: square ink chips */
+.chip{
+  background:var(--manila);border:1.5px solid #8a6d3b;border-radius:2px;color:#4a3814;
+  text-transform:uppercase;letter-spacing:.05em;font-size:12.5px;
+}
+.chip:hover{transform:translateY(-2px) rotate(-.6deg);background:#efdfae}
+.swatch{border-radius:2px;border:2px solid var(--paper);box-shadow:0 0 0 1.5px #8f8875}
+.swatch:hover{transform:scale(1.12) rotate(-3deg)}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+
+/* palette: dashed tick-boxes waiting to be added */
+.pal{background:transparent;border:1.5px dashed #8f8875;border-radius:2px}
+.pal:hover{border-color:var(--ballpoint);border-style:solid;transform:translateY(-2px);box-shadow:3px 3px 0 rgba(23,70,166,.25)}
+.pal .ic{
+  display:inline-block;border:1.5px solid var(--ink);border-radius:2px;
+  padding:1px 7px;background:var(--paper);margin-bottom:7px;
+}
+.pal b{text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+
+/* field cards: clipped-on slips with a stamped type badge */
+.field-card{
+  background:rgba(255,255,255,.65);border:1.5px dotted #8f8875;border-left:4px solid var(--ballpoint);
+  border-radius:2px;animation:fcStamp .4s cubic-bezier(.22,1.2,.36,1) both;
+}
+.field-head .badge{
+  background:transparent;color:var(--ballpoint);border:1.5px solid var(--ballpoint);border-radius:2px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;transform:rotate(-1.2deg);
+}
+.icon-btn{border-radius:2px;border:1.5px solid #8f8875;background:var(--paper)}
+.icon-btn:hover{transform:translateY(-1px);border-color:var(--ballpoint);color:var(--ballpoint)}
+
+/* required toggle becomes a square tick-box */
+.switch input{
+  appearance:none;width:24px;height:24px;border-radius:2px;background:var(--paper);
+  border:2px solid var(--ink);position:relative;cursor:pointer;flex:none;
+}
+.switch input::after{
+  content:"✓";position:absolute;top:-4px;left:2px;width:auto;height:auto;
+  background:none;box-shadow:none;border-radius:0;
+  color:var(--ballpoint);font-size:20px;font-weight:800;opacity:0;transition:opacity .15s;
+}
+.switch input:checked{background:var(--paper)}
+.switch input:checked::after{opacity:1;left:2px}
+
+/* choices: square checkboxes, blue tick when marked */
+.choice{background:transparent;border:1.5px dotted #8f8875;border-radius:2px}
+.choice:hover{border-color:var(--ballpoint);transform:translateX(3px)}
+.choice input{
+  appearance:none;width:20px;height:20px;border:2px solid var(--ink);border-radius:2px;
+  background:var(--paper);cursor:pointer;position:relative;flex:none;margin:0;
+}
+.choice input:checked{background:var(--ballpoint);box-shadow:inset 0 0 0 3px var(--paper)}
+.choice:has(input:checked){border:1.5px solid var(--ballpoint);background:var(--ballpoint-soft);color:var(--ballpoint)}
+.star{color:#cfc7ae}
+.star.on{color:var(--ballpoint);text-shadow:none}
+.star:hover{transform:scale(1.2) rotate(-5deg)}
+
+/* progress: ruled bar filled in ink stripes */
+.progress-wrap{background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:16px 18px;box-shadow:var(--shadow)}
+.track{height:14px;border-radius:0;background:transparent;border:1.5px solid var(--ink)}
+.fill{
+  border-radius:0;
+  background:repeating-linear-gradient(45deg,var(--accent) 0 8px,rgba(255,255,255,.35) 8px 11px);
+}
+#progressText{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ballpoint);font-style:normal;font-weight:700}
+
+.error{background:#fbeae8;border:2px solid #c4302a;border-radius:2px;color:#8e2418;text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+.success{border:3px double var(--ballpoint)}
+.success-icon{animation:fcStamp .5s cubic-bezier(.22,1.2,.36,1) both}
+.success h2{border-bottom:0;color:var(--ballpoint)}
+
+/* responses: filed slips with stamped tags */
+.resp{
+  background:rgba(255,255,255,.65);border:1.5px dotted #8f8875;border-radius:2px;
+  animation:fcStamp .4s cubic-bezier(.22,1.2,.36,1) both;
+}
+.resp-head b{font-family:inherit;text-transform:uppercase;letter-spacing:.03em}
+.tag{
+  background:transparent;color:#2e6b3e;border:1.5px solid #2e6b3e;border-radius:2px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;transform:rotate(-1.5deg);
+}
+.tag.sample{color:#8a6414;border-color:#8a6414;background:transparent}
+.resp dd{color:var(--ballpoint);font-weight:600}
+.rbar{font-family:ui-monospace,Menlo,Consolas,monospace}
+.rbar .track{height:11px}
+.rbar .fill{background:var(--ballpoint)}
+.empty{font-style:italic}
+.empty-icon{animation:none;filter:grayscale(.4)}
+
+.foot{color:var(--manila);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.foot a{color:#fbf6ea}
+.toast{
+  background:var(--paper);color:var(--ballpoint);border:2px solid var(--ballpoint);border-radius:2px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;
+  box-shadow:4px 4px 0 rgba(0,0,0,.4);animation:fcToast .35s cubic-bezier(.22,1.2,.36,1) both;
+}
+@keyframes fcToast{from{opacity:0;transform:translate(-50%,10px) scale(1.05) rotate(-.6deg)}to{opacity:1;transform:translate(-50%,0) scale(1) rotate(0)}}
+
+/* ---- motion: stamp-down settle; reveal owned by gsap-enhance.js,
+   content visible without JS/CDN — never hidden here ---- */
+.reveal{opacity:1;transform:none;transition:none}
+@keyframes fcStamp{
+  from{opacity:0;transform:scale(1.04) rotate(-.4deg)}
+  to{opacity:1;transform:scale(1) rotate(0)}
+}
+
+@media(max-width:560px){
+  body{padding:0 8px 40px}
+  .grain{display:none}
+  main{padding:34px 10px 10px;margin-top:22px;border-radius:4px}
+  main::before{width:140px;height:30px;top:-14px}
+  main::after{top:-7px;width:52px}
+  .hero{padding:22px 16px 18px 42px;
+    background-image:
+      linear-gradient(90deg,transparent 0 26px,var(--margin-red) 26px 27.5px,transparent 27.5px),
+      repeating-linear-gradient(0deg,transparent 0 27px,rgba(23,70,166,.10) 27px 28px)}
+  .hero::before{display:none}
+  .eyebrow{padding-right:0}
+  .card{padding:20px 15px 18px 42px;
+    background-image:
+      linear-gradient(90deg,transparent 0 26px,var(--margin-red) 26px 27.5px,transparent 27.5px),
+      repeating-linear-gradient(0deg,transparent 0 27px,rgba(23,70,166,.07) 27px 28px)}
+  .tab{font-size:11.5px;padding:11px 4px 9px;letter-spacing:.02em}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
